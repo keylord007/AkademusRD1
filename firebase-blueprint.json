@@ -1,0 +1,336 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado del usuario autenticado.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["family"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Registro de privilegio de superadministrador global por UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "ownerId", "createdAt"]
+    },
+    "SchoolRecord": {
+      "title": "SchoolRecord",
+      "description": "Registro institucional de un centro educativo independiente en Eduflow.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "code": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 220 },
+        "schoolPhone": { "type": "string", "maxLength": 40 },
+        "principalName": { "type": "string", "maxLength": 120 },
+        "academicYear": { "type": "string", "maxLength": 24 },
+        "passingScore": { "type": "number" },
+        "status": { "type": "string", "enum": ["Activo", "Inactivo"] },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "code", "address", "schoolPhone", "principalName", "academicYear", "passingScore", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "SchoolMembership": {
+      "title": "SchoolMembership",
+      "description": "Asignación de un usuario a un centro educativo específico (ID compuesto schoolId_uid).",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolName": { "type": "string", "maxLength": 140 },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin", "director", "coordinador", "administrativo", "docente"] },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "schoolName", "uid", "email", "role", "ownerId", "createdAt"]
+    },
+    "StaffAccess": {
+      "title": "StaffAccess",
+      "description": "Acceso otorgado a un administrador, director, docente o personal dentro de un centro.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin", "director", "coordinador", "administrativo", "docente"] },
+        "linkedStaffId": { "type": "string", "maxLength": 128 },
+        "assignedSubjectKeys": { "type": "array", "maxItems": 80 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "ownerId", "createdAt"]
+    },
+    "SchoolSettings": {
+      "title": "SchoolSettings",
+      "description": "Configuración institucional del centro educativo y logo para boletines PDF.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "code": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 220 },
+        "schoolPhone": { "type": "string", "maxLength": 40 },
+        "principalName": { "type": "string", "maxLength": 120 },
+        "academicYear": { "type": "string", "maxLength": 24 },
+        "passingScore": { "type": "number" },
+        "periods": { "type": "array" },
+        "logoDataUrl": { "type": "string", "maxLength": 180000 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "code", "address", "schoolPhone", "principalName", "academicYear", "passingScore", "periods", "logoDataUrl", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Level": {
+      "title": "Level",
+      "description": "Nivel educativo del centro.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "order": { "type": "number" },
+        "description": { "type": "string", "maxLength": 240 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "order", "description", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Grade": {
+      "title": "Grade",
+      "description": "Grado académico perteneciente a un nivel del centro.",
+      "type": "object",
+      "properties": {
+        "levelId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "order": { "type": "number" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["levelId", "name", "order", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Section": {
+      "title": "Section",
+      "description": "Sección o grupo perteneciente a un grado del centro.",
+      "type": "object",
+      "properties": {
+        "levelId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gradeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "shift": { "type": "string", "enum": ["Matutina", "Vespertina", "Nocturna", "Extendida"] },
+        "room": { "type": "string", "maxLength": 40 },
+        "capacity": { "type": "number" },
+        "teacherStaffId": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "titleCode": { "type": "string", "maxLength": 32 },
+        "familia": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "academicSubjectIds": { "type": "array", "maxItems": 40 },
+        "moduleIds": { "type": "array", "maxItems": 40 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["levelId", "gradeId", "name", "shift", "room", "capacity", "teacherStaffId", "teacherName", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Asignatura académica o módulo técnico evaluable por grado.",
+      "type": "object",
+      "properties": {
+        "gradeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "code": { "type": "string", "maxLength": 24 },
+        "kind": { "type": "string", "enum": ["academica", "tecnica"] },
+        "competencies": { "type": "array", "minItems": 1, "maxItems": 16 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["gradeId", "name", "code", "competencies", "ownerId", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Registro de docente o personal administrativo del centro.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["docente", "coordinador", "administrativo", "director"] },
+        "specialty": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Activo", "Licencia", "Inactivo"] },
+        "teachingAssignments": { "type": "array", "maxItems": 80 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "role", "specialty", "email", "phone", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Estudiante matriculado vinculado a su tutor y correo escolar.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "levelId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gradeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sectionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupSection": { "type": "string", "enum": ["", "A", "B", "C", "D", "E", "F", "G", "H"] },
+        "status": { "type": "string", "enum": ["Activo", "Retirado", "Trasladado"] },
+        "tutorName": { "type": "string", "maxLength": 120 },
+        "tutorEmail": { "type": "string", "maxLength": 160 },
+        "studentEmail": { "type": "string", "maxLength": 160 },
+        "guardianPhone": { "type": "string", "maxLength": 40 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "fullName", "levelId", "gradeId", "sectionId", "status", "tutorName", "tutorEmail", "studentEmail", "guardianPhone", "ownerId", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Registro diario de asistencia individual de un estudiante.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "sectionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gradeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 12, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "status": { "type": "string", "enum": ["P", "A", "T", "J"] },
+        "note": { "type": "string", "maxLength": 240 },
+        "tutorEmail": { "type": "string", "maxLength": 160 },
+        "studentEmail": { "type": "string", "maxLength": 160 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "sectionId", "gradeId", "date", "status", "note", "tutorEmail", "studentEmail", "ownerId", "createdAt", "updatedAt"]
+    },
+    "GradeEntry": {
+      "title": "GradeEntry",
+      "description": "Calificaciones por competencias de un estudiante en una asignatura y período.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "sectionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gradeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectName": { "type": "string", "maxLength": 100 },
+        "periodId": { "type": "string", "maxLength": 24, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "competencyScores": { "type": "object" },
+        "finalScore": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 300 },
+        "tutorEmail": { "type": "string", "maxLength": 160 },
+        "studentEmail": { "type": "string", "maxLength": 160 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "sectionId", "gradeId", "subjectId", "subjectName", "periodId", "competencyScores", "finalScore", "comment", "tutorEmail", "studentEmail", "ownerId", "createdAt", "updatedAt"]
+    },
+    "RecoveryPlan": {
+      "title": "RecoveryPlan",
+      "description": "Plan y seguimiento de recuperación académica.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "sectionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectName": { "type": "string", "maxLength": 100 },
+        "periodId": { "type": "string", "maxLength": 24, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "originalScore": { "type": "number" },
+        "recoveryScore": { "type": "number" },
+        "plan": { "type": "string", "maxLength": 400 },
+        "dueDate": { "type": "string", "maxLength": 12 },
+        "status": { "type": "string", "enum": ["Pendiente", "En progreso", "Aprobado", "No aprobado"] },
+        "tutorEmail": { "type": "string", "maxLength": 160 },
+        "studentEmail": { "type": "string", "maxLength": 160 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "sectionId", "subjectId", "subjectName", "periodId", "originalScore", "recoveryScore", "plan", "dueDate", "status", "tutorEmail", "studentEmail", "ownerId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfil privado del usuario."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Lista global de superadministradores."
+    },
+    "/schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Registro de centros educativos independientes."
+    },
+    "/schoolMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/SchoolMembership" },
+      "description": "Membresías de usuarios asignados a cada centro educativo."
+    },
+    "/schools/{schoolId}/staffAccess/{userId}": {
+      "schema": { "$ref": "#/entities/StaffAccess" },
+      "description": "Permisos de acceso independientes del centro educativo."
+    },
+    "/schools/{schoolId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SchoolSettings" },
+      "description": "Configuración y logo independientes del centro."
+    },
+    "/schools/{schoolId}/levels/{levelId}": {
+      "schema": { "$ref": "#/entities/Level" },
+      "description": "Niveles educativos del centro."
+    },
+    "/schools/{schoolId}/grades/{gradeId}": {
+      "schema": { "$ref": "#/entities/Grade" },
+      "description": "Grados académicos del centro."
+    },
+    "/schools/{schoolId}/sections/{sectionId}": {
+      "schema": { "$ref": "#/entities/Section" },
+      "description": "Secciones y grupos del centro."
+    },
+    "/schools/{schoolId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Asignaturas y módulos técnicos del centro."
+    },
+    "/schools/{schoolId}/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Directorio de docentes y personal del centro."
+    },
+    "/schools/{schoolId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Matrícula de estudiantes del centro con aislamiento PII."
+    },
+    "/schools/{schoolId}/attendanceRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Asistencia diaria del centro."
+    },
+    "/schools/{schoolId}/gradeEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/GradeEntry" },
+      "description": "Calificaciones del centro."
+    },
+    "/schools/{schoolId}/recoveries/{recoveryId}": {
+      "schema": { "$ref": "#/entities/RecoveryPlan" },
+      "description": "Planes de recuperación del centro."
+    }
+  }
+}

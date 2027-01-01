@@ -1,0 +1,8 @@
+{
+  "name": "Remix Edu Flow — Gestión Escolar y Portal Familiar",
+  "description": "Plataforma integral de gestión académica con niveles, grados, secciones y matrícula ilimitados, control de asistencia diaria, calificaciones por competencias, recuperación académica, boletines PDF con el logo del centro y portal en tiempo real para tutores y alumnos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
